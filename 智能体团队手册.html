@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能体团队手册 · v1.5</title>
+<style>
+:root{
+  --bg:#111316;
+  --surface:#171a1f;
+  --surface-2:#1d2127;
+  --border:#2b3038;
+  --text:#e4e7ec;
+  --muted:#98a0ac;
+  --dim:#6e7682;
+  --accent:#6fa8dc;
+  --accent-2:#5fb8a8;
+  --warn:#d8a25e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:14px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:48px 32px 80px}
+header{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:32px}
+.kicker{font-size:12px;color:var(--accent);letter-spacing:0.08em;margin:0 0 8px}
+h1{font-size:26px;font-weight:600;margin:0 0 10px;letter-spacing:-0.01em}
+.lead{color:var(--muted);margin:0;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:12px;color:var(--dim)}
+.meta b{color:var(--muted);font-weight:500}
+section{margin:0 0 40px}
+h2{font-size:16px;font-weight:600;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:10px}
+.num{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+p{margin:0 0 12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:6px}
+table{width:100%;min-width:900px;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);color:var(--muted);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface)}
+td strong{font-weight:600}
+.sub{font-size:11px;color:var(--dim);line-height:1.5;display:inline-block;margin-top:3px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:3px;color:var(--accent-2)}
+.role{border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.role-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.role-name{font-size:15px;font-weight:600}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--border);padding:1px 7px;border-radius:3px}
+.role-block{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.role-block b{color:var(--text);font-weight:500}
+.reason{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--dim)}
+.reason b{color:var(--accent-2);font-weight:500}
+.note{font-size:12px;color:var(--dim);margin-top:10px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+li b{font-weight:600}
+.exclude{border-left:2px solid var(--warn);padding:2px 0 2px 14px;margin-bottom:14px}
+.exclude-title{font-weight:600;font-size:13px}
+.exclude-body{font-size:13px;color:var(--muted);margin-top:3px}
+.callout{border:1px solid var(--border);border-radius:6px;background:var(--surface);padding:16px 18px}
+.callout b{color:var(--accent)}
+.checklist{margin:0;padding-left:24px}
+.checklist li{padding-left:4px;margin-bottom:10px;color:var(--muted)}
+.checklist b{color:var(--text)}
+.refs{font-size:12px;color:var(--dim);border-top:1px solid var(--border);padding-top:20px}
+.refs ol{padding-left:20px;margin:10px 0 0}
+.refs li{margin-bottom:6px;line-height:1.6}
+.refs a{color:var(--accent);text-decoration:none}
+.refs a:hover{text-decoration:underline}
+sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
+@media(max-width:640px){.wrap{padding:28px 18px 60px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">AI NATIVE DEV · 团队配置与额度口径</p>
+  <h1>智能体团队手册</h1>
+  <p class="lead">一个 Orca 编排层，Windows 宿主机与 WSL 各自安装 dsh、ZCode 和 Kimi Code CLI。Windows 承担原生项目开发，WSL 承担 Linux 项目开发，两侧使用同一套 provider 账号与方案。模型分层只采用 ZCode 和 Kimi Code 已支持的主会话、子智能体、工作流或 Agent/AgentSwarm 配置。ZCode 使用 Subagents 与 Dynamic Workflows，Kimi Code 使用 Agent 与 AgentSwarm。</p>
+  <div class="meta">
+    <span><b>版本</b> v1.5 官方编排方案版</span>
+    <span><b>日期</b> 2026-12-29</span>
+    <span><b>当前月成本</b> ¥748.4</span>
+    <span><b>环境</b> Windows + WSL（双开发环境）</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">01</span>团队编制与成本</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>角色</th><th>工具 / 方案</th><th>模型与分层</th><th>计费 / 状态</th><th>月成本</th></tr></thead>
+    <tbody>
+      <tr><td><strong>编排层</strong></td><td>Orca（Windows 桌面端）</td><td>—</td><td>开源</td><td>¥0</td></tr>
+      <tr><td><strong>决策大脑</strong></td><td>dsh</td><td>DeepSeek V4.1 Flash 1214</td><td>MiniMax M Plan Explore，当前主池</td><td>¥119</td></tr>
+      <tr><td><strong>后端集群</strong></td><td>ZCode</td><td>主会话 GLM-5.4 + 子智能体 GLM-5.3-Flash</td><td>GLM Coding Plan Pro，连续包季</td><td>¥430.4</td></tr>
+      <tr><td><strong>前端视觉</strong></td><td>Kimi Code</td><td>主会话 K3.1 Pro + 子智能体 K3.2 Flash</td><td>Kimi Pro</td><td>¥199</td></tr>
+      <tr><td><strong>当前方案合计</strong></td><td colspan="3">不含超额后付费和加油包</td><td><strong>¥748.4/月</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">当前合计只含 Orca、MiniMax、ZCode 和 Kimi Code。MiniMax M Plan Explore 按 ¥119/月计入，官方没有公开绝对 token 配额，约 38.1 亿/月仅作为第三方估算。ZCode 按 ¥1,291.2/季折月。OpenCode Go 与火山 Agent Plan 已归档到附录 A。<sup>[2][3][18][19]</sup></p>
+</section>
+
+<section>
+  <h2><span class="num">02</span>岗位职责与边界</h2>
+
+  <div class="role">
+    <div class="role-head"><span class="role-name">Orca · 编排层</span><span class="tag">Windows 桌面端</span></div>
+    <p class="role-block"><b>职责</b>：唯一调度入口，管理 worktree、多 agent 分派和 relayed-wsl 中继。</p>
+    <p class="role-block"><b>配置</b>：Windows 侧运行 Orca，并安装 dsh、ZCode 和 Kimi Code CLI。WSL 侧同样安装 dsh、ZCode 和 Kimi Code CLI。两侧分别配置 PATH、登录态、provider profile 和项目工作目录。</p>
+    <p class="role-block"><b>边界</b>：Orca 只负责启动、worktree 和任务编排。Windows 与 WSL 的三个 CLI 都可以独立运行，ZCode、Kimi Code 的主会话与子智能体模型由各自 CLI 配置，不强行塞进 Orca。<code>--model</code>、<code>account select</code> 是否可用，按本机 agent 和版本实测。<sup>[4][14]</sup></p>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><span class="role-name">dsh · 决策大脑</span><span class="tag">DeepSeek V4.1 Flash 1214</span></div>
+    <p class="role-block"><b>职责</b>：需求理解、任务拆解、方案设计、代码审计、整仓通读、验收复核和 Computer Use。</p>
+    <p class="role-block"><b>配置</b>：单模型承担决策、审计和视觉验收。模型为 DeepSeek Flash，负责决策、审计和视觉验收。具体模型 ID 以 MiniMax 当前 profile 配置为准。<sup>[18][19]</sup></p>
+    <p class="role-block"><b>边界</b>：当前使用 MiniMax M Plan Explore 单池，主会话与子智能体按职责分层。MiniMax 的绝对 token 配额未由官方公开，38.1 亿/月只作为第三方估算。</p>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><span class="role-name">ZCode · 后端集群</span><span class="tag">GLM-5.4 + GLM-5.3-Flash</span></div>
+    <p class="role-block"><b>职责</b>：后端架构、服务开发、集群任务、测试和批量修改。</p>
+    <p class="role-block"><b>配置</b>：主会话固定 GLM-5.4，负责需求理解、架构设计、任务拆解、审计和最终验收。小型定向任务使用 <code>Subagents</code>，子智能体使用 ZCode 已支持的 GLM-5.3-Flash。需要高并发、阶段汇总或全仓批处理时使用 <code>Dynamic Workflows</code>，由主 Agent 规划、分派、汇总和复核。配置范围使用 <code>~/.zcode/agents/</code>、<code>&lt;项目&gt;/.zcode/agents/</code> 或工作流目录。<sup>[14]</sup></p>
+    <p class="role-block"><b>边界</b>：只从 ZCode 的模型选择器、Subagents 和 Dynamic Workflows 中选择模型，不手写未出现在可用列表里的模型名。主会话和子智能体职责固定，避免在同一主会话里来回切换模型。</p>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><span class="role-name">Kimi Code · 前端视觉</span><span class="tag">K3.1 Pro + K3.2 Flash</span></div>
+    <p class="role-block"><b>职责</b>：前端页面、交互、视觉还原、截图迭代和审美验收。</p>
+    <p class="role-block"><b>配置</b>：主会话使用模型 ID <code>k3.1-pro</code>，负责需求理解、页面设计、视觉审计、截图验收和最终决策。小型定向任务使用 <code>Agent</code>，子智能体使用模型 ID <code>k3.2-flash</code>。需要多路并行探索、实现和验收时使用 <code>AgentSwarm</code>，在 Kimi Code 中通过 <code>/swarm</code> 启动。Kimi 官方模型配置与 Agent Swarm 文档均列出这两个模型及其分工。<sup>[15][16][20]</sup></p>
+    <p class="role-block"><b>边界</b>：只使用 Kimi Code 模型列表和 Agent/AgentSwarm 支持的模型 ID，不手写未列出的别名。同一会话来回 <code>/model</code> 会使已有上下文缓存失效并增加 token 消耗，因此固定主会话模型和子智能体模型池。</p>
+  </div>
+
+  <div class="callout"><b>官方编排能力映射</b>：ZCode 使用 <code>Subagents</code> 完成定向拆分，使用 <code>Dynamic Workflows</code> 完成高并发、分阶段和汇总式协作。Kimi Code 使用 <code>Agent</code> 完成定向子任务，使用 <code>AgentSwarm</code> 或 <code>/swarm</code> 完成并行协作。当前没有把“Fusion”写成配置项，因为尚未找到 ZCode 官方文档对该名称的确认。</div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>环境拓扑与验收闭环</h2>
+  <ul>
+    <li><b>Windows 原生开发环境</b>：安装 Orca、dsh、ZCode 和 Kimi Code CLI。Windows 项目、Node/Python 工具链和需要原生 GUI 或浏览器联动的任务在 Windows 侧运行。</li>
+    <li><b>WSL Linux 开发环境</b>：安装 dsh、ZCode 和 Kimi Code CLI。Docker、Linux 命令行和 Linux 项目放在 WSL ext4，项目不放 <code>/mnt/c</code>。</li>
+    <li><b>双环境配置</b>：Windows 与 WSL 使用同一 provider 账号和订阅方案，但登录态、配置文件、缓存、PATH 和 agent profile 分开维护。不能假设 Windows 的 CLI 配置会自动出现在 WSL。</li>
+    <li><b>项目路由</b>：根据项目所在环境启动对应 CLI。Windows 项目使用 Windows CLI，WSL 项目使用 WSL CLI，避免跨文件系统执行造成路径、权限和依赖混乱。</li>
+    <li><b>账号与额度</b>：两侧共用同一订阅，不重复购买。MiniMax、ZCode、Kimi Code 各自有独立规则，不能合并成一个跨 provider 额度池。</li>
+    <li><b>dsh 当前方案</b>：MiniMax Explore 使用独立 profile，承担决策、审计、整仓通读和 CUA。Windows 与 WSL 各自配置同一 profile 规则，持续记录周额度、延迟和验收质量。</li>
+  </ul>
+  <div class="callout"><b>验收闭环</b>：在项目所属环境启动服务 → Windows 浏览器访问对应的 <code>localhost:&lt;port&gt;</code> → 截图和页面交 dsh 做审计与 CUA 验收 → 结论回 Orca 分派给原环境修复 → 再由 dsh 复核。</div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>设计约束与当前方案</h2>
+  <div class="exclude">
+    <div class="exclude-title">不设 M4 独立岗位</div>
+    <div class="exclude-body">dsh 已覆盖决策、审计和 CUA，Kimi Code 已覆盖前端视觉，ZCode 已覆盖后端实现。M4 暂不新增独立视觉验收岗。</div>
+  </div>
+  <div class="exclude">
+    <div class="exclude-title">MiniMax Explore 作为当前 dsh 单池</div>
+    <div class="exclude-body">MiniMax M Plan Explore 承担 dsh 的决策、审计、整仓通读和 CUA。官方没有公开绝对 token 配额，约 38.1 亿/月只作为第三方估算。</div>
+  </div>
+  <div class="exclude">
+    <div class="exclude-title">不设置并行 dsh provider</div>
+    <div class="exclude-body">当前 dsh 只保留 MiniMax 单池。需要更换 provider 时，先完成独立 benchmark，再同步更新成本和 token 合计。</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">05</span>每月 token 口径</h2>
+  <p>本节统一使用“输入 + 输出合计 token”。dsh、ZCode 和 Kimi Code 按当前方案的低价或活动期满载口径估算。MiniMax Explore 的 38.1 亿/月是第三方估算，已作为 dsh 当前池计入合计。不同池的额度规则不同，不能把短时窗口直接等同于月度上限。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>池 / 方案</th><th>模型与分层</th><th>额度基准与假设</th><th>月度值</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>dsh</strong><br>当前主池</td>
+        <td>MiniMax M Plan Explore · DeepSeek Flash</td>
+        <td>¥119/月。官方没有公开绝对 token 配额，按第三方低价估算表采用约 38.1 亿/月。该值是估算值，不是官方硬上限。</td>
+        <td><strong>约 38.1 亿</strong><br><span class="sub">已计入当前团队合计。<sup>[18][19]</sup></span></td>
+      </tr>
+      <tr>
+        <td><strong>ZCode Pro</strong></td>
+        <td>GLM-5.4 10% + GLM-5.3-Flash 90%</td>
+        <td>95% 缓存、非高峰 0.5 倍积分、Flash 当前活动期。混合最高约 32.46 亿/周。</td>
+        <td><strong>约 141.1 亿</strong><br><span class="sub">活动结束后约 72.4 亿。</span></td>
+      </tr>
+      <tr>
+        <td><strong>Kimi Pro</strong></td>
+        <td><code>k3.1-pro</code> 10% + <code>k3.2-flash</code> 90%</td>
+        <td>199 档用户实测。Pro 6.3117 亿/月，Flash 41.5112 亿/月。官方规则是滚动 5 小时、无周限制、月度共享 credits。</td>
+        <td><strong>约 37.99 亿</strong><br><span class="sub">按 10% + 90% 混合。5 小时混合约 2.79775 亿，月度以用户实测为准。</span></td>
+      </tr>
+      <tr>
+        <td><strong>当前全团队合计</strong></td>
+        <td>dsh（MiniMax）+ ZCode + Kimi Code</td>
+        <td>不含超额后付费和加油包。MiniMax 数值为第三方估算，不是官方硬上限。</td>
+        <td><strong>约 217.2 亿/月</strong><br><span class="sub">38.1 + 141.1 + 37.99。按当前低价或活动期满载口径估算。</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">当前合计使用低价或活动期满载口径。实际执行需要分别记录 MiniMax 周额度、ZCode 积分和 Kimi credits。MiniMax 的 38.1 亿/月是第三方估算，不能当作官方保证上限。</p>
+</section>
+
+<section>
+  <h2><span class="num">06</span>验证清单与完成条件</h2>
+  <ol class="checklist">
+    <li><b>双环境 CLI</b>：确认 Windows 与 WSL 均已安装 dsh、ZCode 和 Kimi Code，版本、登录态、provider profile 和主会话/子智能体分层配置均可独立运行。</li>
+    <li><b>dsh 当前单池</b>：连续记录一周 MiniMax 实际消耗，分别确认 Windows 与 WSL profile 下任务、工具调用和 CUA 均正常。</li>
+    <li><b>ZCode 官方编排</b>：确认模型选择器、Subagents 和 Dynamic Workflows 均能使用 GLM-5.4 与 GLM-5.3-Flash。小任务走 Subagents，大任务走 Dynamic Workflows，记录并发数、阶段汇总、5 小时积分、周积分和缓存命中。</li>
+    <li><b>Kimi Code 官方编排</b>：确认模型列表包含 <code>k3.1-pro</code> 与 <code>k3.2-flash</code>，小任务走 Agent，多路并行任务通过 <code>/swarm</code> 启动 AgentSwarm。每天记录 CLI <code>/usage</code>、5 小时状态和月度 credits，核对 199 档实测月度值。</li>
+    <li><b>MiniMax Explore</b>：继续用独立 profile 记录周额度消耗、完成任务数、返工次数、延迟和截图验收结果。38.1 亿/月保持为第三方估算，不能替代实际用量记录。</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">07</span>附录 A · 退役方案归档</h2>
+  <p>以下方案已经退出当前团队配置，不参与当前月成本、provider 路由和月度 token 合计。保留历史数据用于复盘，若未来重新启用，需要重新核对价格、模型、额度规则和实际可用性。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>方案</th><th>历史用途</th><th>历史成本与额度口径</th><th>当前状态</th><th>重新启用条件</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>OpenCode Go</strong></td>
+        <td>dsh 决策大脑的原主池，DeepSeek V4.1 Flash 1214</td>
+        <td>$10/月，按约 ¥72 折算。历史低价满载估算约 9.4 亿 token/月。</td>
+        <td>已退订。当前不计入成本、路由和团队合计。</td>
+        <td>重新订阅后，重新确认 Console API Key、模型 ID、5 小时/周/月限制和实际用量。</td>
+      </tr>
+      <tr>
+        <td><strong>火山 Agent Plan Medium</strong></td>
+        <td>dsh 达限后的手工溢出池</td>
+        <td>历史记账 ¥100/月。活动期低价满载估算约 13.3 亿 token/月，活动结束估算约 4.0 亿。</td>
+        <td>已退订。当前不计入成本、路由和团队合计。</td>
+        <td>重新订阅后，重新确认 AFP 抵扣系数、有效期、模型价格和实际可用额度。</td>
+      </tr>
+      <tr>
+        <td><strong>dsh 双 provider 组合</strong></td>
+        <td>Go 主池加火山 Medium 手工溢出</td>
+        <td>历史合计约 22.8 亿 token/月，活动结束后约 13.4 亿。</td>
+        <td>整体退役，已由 MiniMax M Plan Explore 单池接替。</td>
+        <td>只有在重新购买并完成独立 benchmark 后，才可恢复为备选路由。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">附录中的 token 数值均为历史估算，不代表当前可用上限。OpenCode Go 和火山 Agent Plan 的原始规则链接仍保留在来源列表中，便于追溯。</p>
+</section>
+
+<div class="refs">
+  <b>来源与核实日期（当前方案与退役归档，均为 2026-12-29）</b>
+  <ol>
+    <li>火山方舟 Agent Plan AFP 抵扣规则（归档来源）— <a href="https://docs.volcengine.com/docs/ark/agent-plan-personal-afp-credits-billing-rules">AFP 抵扣规则</a></li>
+    <li>智谱 GLM Coding Plan 定价与用量 — <a href="https://docs.bigmodel.cn/cn/coding-plan/overview">用量说明</a> / <a href="https://bigmodel.cn/glm-coding">定价页</a></li>
+    <li>Kimi 会员定价与模型模式选择 — <a href="https://www.kimi.com/membership/pricing">定价页</a> / <a href="http://kimi.com/help/others/model-mode-selection">模型选择</a></li>
+    <li>Orca 官方文档 — <a href="https://orca.dev/docs/cli/reference">CLI reference</a> / <a href="https://orca.dev/docs/agents/supported">Supported agents</a> / <a href="https://orca.dev/docs/settings">Settings</a></li>
+    <li>DeepSeek 更新日志（2026-12-14，Computer Use 与 DSH CUA 适配）— <a href="https://api-docs.deepseek.com/zh-cn/updates">更新日志</a></li>
+    <li>DeepSeek 模型与价格（1M 上下文 / 384K 输出 / 缓存读单价）— <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing">模型 &amp; 价格</a></li>
+    <li>第三方实测：MiniMax M4 vs Kimi K3.1 Pro（网易，2026-12）— <a href="https://www.163.com/dy/article/LE6HJ2HG05118HA4.html">深度实测</a></li>
+    <li>OpenCode Console 定价与缓存计费（归档来源）— <a href="https://opencode.ai/zh/console">Console 文档</a></li>
+    <li>OpenCode Inference API 免费档限制（归档来源，外部客户端 403）— <a href="https://opencode.ai/docs/console/api/inference/">Inference API 文档</a></li>
+    <li>OpenCode Go 使用限制与模型月度限额（归档来源）— <a href="https://opencode.ai/console/go">Go 页面</a> / <a href="https://opencode.ai/docs/console/go/">使用限制文档</a></li>
+    <li>OpenCode 平台 DeepSeek V4.1 Flash 效率数据（归档来源，97% 输入 token 命中缓存）— <a href="https://opencode.ai/data/deepseek/deepseek-v4-1-flash">模型数据页</a></li>
+    <li>OpenCode 两个推理端点定价对照（归档来源）— <a href="https://opencode.ai/inference/go/v1/models">Go 模型列表 API</a> / <a href="https://opencode.ai/inference/v1/models">Console 模型列表 API</a> / <a href="https://opencode.ai/docs/console/models/">模型定价</a></li>
+    <li>Kimi Code 会员权益与用量规则 — <a href="https://www.kimi.ai/zh-hans/help/kimi-code/benefits">会员权益</a> / <a href="https://www.kimi.ai/zh-hans/help/membership/update-rules">额度更新规则</a></li>
+    <li>Orca Orchestration 与 ZCode 子智能体 / Dynamic Workflows — <a href="https://orca.dev/docs/cli/orchestration">Orca Orchestration</a> / <a href="https://zcode.z.ai/cn/docs/subagents">ZCode 子智能体</a> / <a href="https://zcode.z.ai/en/docs/workflow">Dynamic Workflows</a> / <a href="https://zcode.z.ai/en/docs/configuration">ZCode 模型配置</a> / <a href="https://zcode.z.ai/en/docs/changelog">ZCode 更新日志</a></li>
+    <li>Kimi Code CLI 内置工具 — <a href="https://kimi.moonshot.cn/code/docs/kimi-code-cli/reference/tools.html">Agent / AgentSwarm 工具文档</a></li>
+    <li>Kimi Code 模型配置 — <a href="https://www.kimi.ai/zh-hans/help/kimi-code/models">模型配置</a> / <a href="https://www.kimi.ai/help/kimi-code/models">Model Configuration</a></li>
+    <li>Kimi Agent Swarm 与 K3.1 Pro / K3.2 Flash 分工 — <a href="https://www.kimi.ai/help/agent/agent-swarm">Agent Swarm</a> / <a href="https://www.kimi.ai/features/agent-swarm">Agent Swarm 功能页</a></li>
+    <li>Kimi Code CLI Agent / AgentSwarm / <code>/swarm</code> — <a href="https://www.kimi.ai/academy/kimi-code-cheat-sheet">CLI Quick Reference</a></li>
+    <li>Kimi Code 用户提供的 199 档实测（Pro 5,104 万/5h、6.3117 亿/月；Flash 3.0519 亿/5h、41.5112 亿/月）— 按 10% + 90% 混合约 37.99125 亿/月</li>
+    <li>MiniMax M Plan 官方套餐 — <a href="https://www.minimax.cn/m-plan">中国站套餐页</a> / <a href="https://platform.minimax.io/docs/m-plan/faq">官方 FAQ</a></li>
+    <li>MiniMax M Plan DeepSeek Flash 额度参考（38.1 亿/月为第三方估算）— <a href="https://codingplan.fyi/models/deepseek-v4-1-flash/?from=tencent-cloud">第三方估算表</a></li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>
