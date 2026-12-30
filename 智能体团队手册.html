@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>智能体团队手册 · v1.10</title>
+<title>智能体团队手册 · v1.11</title>
 <style>
 :root{
   --bg:#111316;
@@ -48,6 +48,9 @@ td strong{font-weight:600}
 .sub{font-size:11px;color:var(--dim);line-height:1.5;display:inline-block;margin-top:3px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:3px;color:var(--accent-2)}
 .role{border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.cost-card{border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin-bottom:14px;background:var(--surface)}
+.cost-card h3{font-size:14px;font-weight:600;margin:0 0 8px;color:var(--text)}
+.cost-card .table-wrap{margin-top:10px}
 .role-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 .role-name{font-size:15px;font-weight:600}
 .tag{font-size:11px;color:var(--muted);border:1px solid var(--border);padding:1px 7px;border-radius:3px}
@@ -84,7 +87,7 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   <h1>智能体团队手册</h1>
   <p class="lead">一个 Orca 编排层，Windows 宿主机与 WSL 各自安装 dsh、ZCode 和 Kimi Code CLI。Windows 承担原生项目开发，WSL 承担 Linux 项目开发，两侧使用同一套 provider 账号与方案。模型分层只采用 ZCode 和 Kimi Code 已支持的主会话、子智能体、工作流或 Agent/AgentSwarm 配置。ZCode 使用 Subagents 与 Dynamic Workflows，Kimi Code 使用 Agent 与 AgentSwarm。</p>
   <div class="meta">
-    <span><b>版本</b> v1.10 订阅成本校正版</span>
+    <span><b>版本</b> v1.11 订阅成本三口径版</span>
     <span><b>日期</b> 2026-12-29</span>
     <span><b>当前月成本</b> ¥748.4</span>
     <span><b>环境</b> Windows + WSL（双开发环境）</span>
@@ -110,57 +113,57 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
 
 <section>
   <h2><span class="num">02</span>订阅计划与月成本</h2>
-  <p>月成本统一按人民币折算。季付和年付列展示每月等效成本，标注“推算”的项目用于比较，不代表官方独立季付报价。</p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>方案</th><th>月付月成本</th><th>季付月成本</th><th>年付月成本</th><th>当前采用</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><strong>MiniMax M Plan Explore</strong></td>
-        <td>¥119/月</td>
-        <td>¥119/月<br><span class="sub">¥357/3个月，按月付推算</span></td>
-        <td>约 ¥99.17/月<br><span class="sub">¥1,190/年，按官网年付省2个月推算</span></td>
-        <td>月付 ¥119</td>
-      </tr>
-      <tr>
-        <td><strong>ZCode GLM Coding Plan Pro</strong></td>
-        <td>¥538/月<br><span class="sub">官方月付</span></td>
-        <td>约 ¥430.4/月<br><span class="sub">¥1,291.2/季，官方季付</span></td>
-        <td>约 ¥376.6/月<br><span class="sub">¥4,519.2/年，官方年付</span></td>
-        <td>连续包季</td>
-      </tr>
-      <tr>
-        <td><strong>Kimi Pro</strong></td>
-        <td>¥199/月</td>
-        <td>¥199/月<br><span class="sub">¥597/3个月，按月付推算</span></td>
-        <td>¥159/月<br><span class="sub">¥1,908/年，官方年付</span></td>
-        <td>月付 ¥199</td>
-      </tr>
-      <tr>
-        <td><strong>全按月付合计</strong></td>
-        <td><strong>¥856/月</strong></td>
-        <td>¥2,568/3个月<br><span class="sub">折合 ¥856/月，月付价 × 3</span></td>
-        <td>¥10,272/年<br><span class="sub">折合 ¥856/月，月付价 × 12</span></td>
-        <td>比较基准</td>
-      </tr>
-      <tr>
-        <td><strong>当前实际续费合计</strong></td>
-        <td><strong>¥748.4/月</strong></td>
-        <td><strong>¥2,245.2/3个月</strong><br><span class="sub">折合 ¥748.4/月</span></td>
-        <td><strong>约 ¥8,980.8/年</strong><br><span class="sub">折合 ¥748.4/月，按当前续费方式年化</span></td>
-        <td>MiniMax 月付 + ZCode 季付 + Kimi 月付</td>
-      </tr>
-      <tr>
-        <td><strong>全按年付合计</strong></td>
-        <td>约 ¥634.77/月<br><span class="sub">年付总额折算</span></td>
-        <td>约 ¥1,904.30/3个月<br><span class="sub">年付总额折算</span></td>
-        <td><strong>¥7,617.2/年</strong><br><span class="sub">折合约 ¥634.77/月</span></td>
-        <td>理论对比，当前未切换</td>
-      </tr>
-    </tbody>
-  </table>
+  <p>这部分只使用三种口径。每个套餐只在对应口径下计算一次，总计行只汇总同一口径，金额均为人民币。</p>
+  <div class="callout"><b>当前实际月均 ¥748.4</b>，由 MiniMax 月付 ¥119、ZCode 季付 ¥1,291.2 ÷ 3、Kimi 月付 ¥199 组成。这个数字只代表当前续费方式。</div>
+
+  <div class="cost-card">
+    <h3>口径一 · 三项全部按月付</h3>
+    <p class="note">用于比较三项都选择月付时的成本。ZCode 月付官方价格为 ¥538。</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>套餐</th><th>实际支付</th><th>月均成本</th><th>年化成本</th><th>计算说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MiniMax M Plan Explore</strong></td><td>¥119/月</td><td>¥119/月</td><td>¥1,428/年</td><td>月付 × 12</td></tr>
+        <tr><td><strong>ZCode GLM Coding Plan Pro</strong></td><td>¥538/月</td><td>¥538/月</td><td>¥6,456/年</td><td>官方月付</td></tr>
+        <tr><td><strong>Kimi Pro</strong></td><td>¥199/月</td><td>¥199/月</td><td>¥2,388/年</td><td>月付 × 12</td></tr>
+        <tr><td><strong>总计</strong></td><td>—</td><td><strong>¥856/月</strong></td><td><strong>¥10,272/年</strong></td><td>119 + 538 + 199</td></tr>
+      </tbody>
+    </table>
+    </div>
   </div>
-  <p class="note">三项套餐行展示各自的月付、季付和年付月均成本。总计行已拆开不同口径：全按月付为 ¥856/月，当前实际续费为 ¥748.4/月，三项全按年付的理论成本为约 ¥634.77/月。MiniMax 与 Kimi 没有在本表假设官方独立季付，季付总额仅用于按月付或年付价格折算比较。</p>
+
+  <div class="cost-card">
+    <h3>口径二 · 当前实际续费</h3>
+    <p class="note">这是手册当前采用的组合。不同套餐的支付周期保持实际状态，不把它们假设成同一种周期。</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>套餐</th><th>实际支付</th><th>折合月成本</th><th>年化成本</th><th>当前状态</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MiniMax M Plan Explore</strong></td><td>¥119/月</td><td>¥119/月</td><td>¥1,428/年</td><td>当前使用</td></tr>
+        <tr><td><strong>ZCode GLM Coding Plan Pro</strong></td><td>¥1,291.2/季</td><td>约 ¥430.4/月</td><td>¥5,164.8/年</td><td>连续包季</td></tr>
+        <tr><td><strong>Kimi Pro</strong></td><td>¥199/月</td><td>¥199/月</td><td>¥2,388/年</td><td>当前使用</td></tr>
+        <tr><td><strong>总计</strong></td><td>¥2,245.2/3个月</td><td><strong>¥748.4/月</strong></td><td><strong>约 ¥8,980.8/年</strong></td><td>当前执行方案</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="cost-card">
+    <h3>口径三 · 三项全部按年付</h3>
+    <p class="note">用于比较长期年付成本。MiniMax 年付按官方连续包年省 2 个月规则计算，ZCode 和 Kimi 使用官方年付价格。</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>套餐</th><th>实际支付</th><th>折合月成本</th><th>年总成本</th><th>计算说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MiniMax M Plan Explore</strong></td><td>¥1,190/年</td><td>约 ¥99.17/月</td><td>¥1,190/年</td><td>官方年付省 2 个月</td></tr>
+        <tr><td><strong>ZCode GLM Coding Plan Pro</strong></td><td>¥4,519.2/年</td><td>约 ¥376.6/月</td><td>¥4,519.2/年</td><td>官方年付</td></tr>
+        <tr><td><strong>Kimi Pro</strong></td><td>¥1,908/年</td><td>¥159/月</td><td>¥1,908/年</td><td>官方年付</td></tr>
+        <tr><td><strong>总计</strong></td><td>—</td><td><strong>约 ¥634.77/月</strong></td><td><strong>¥7,617.2/年</strong></td><td>1,190 + 4,519.2 + 1,908</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <p class="note">MiniMax 官方没有公开绝对 token 配额，38.1 亿/月是第三方估算。MiniMax 与 Kimi 没有在本节假设官方独立季付。所有年化数字只用于同口径比较。</p>
 </section>
 
 <section>
