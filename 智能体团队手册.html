@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>智能体团队手册 · v1.11</title>
+<title>智能体团队手册 · v1.12</title>
 <style>
 :root{
   --bg:#111316;
@@ -87,9 +87,10 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   <h1>智能体团队手册</h1>
   <p class="lead">一个 Orca 编排层，Windows 宿主机与 WSL 各自安装 dsh、ZCode 和 Kimi Code CLI。Windows 承担原生项目开发，WSL 承担 Linux 项目开发，两侧使用同一套 provider 账号与方案。模型分层只采用 ZCode 和 Kimi Code 已支持的主会话、子智能体、工作流或 Agent/AgentSwarm 配置。ZCode 使用 Subagents 与 Dynamic Workflows，Kimi Code 使用 Agent 与 AgentSwarm。</p>
   <div class="meta">
-    <span><b>版本</b> v1.11 订阅成本三口径版</span>
+    <span><b>版本</b> v1.12 成本与官方方案核验版</span>
     <span><b>日期</b> 2026-12-29</span>
     <span><b>当前月成本</b> ¥748.4</span>
+    <span><b>当前年化</b> ¥8,980.8</span>
     <span><b>环境</b> Windows + WSL（双开发环境）</span>
   </div>
 </header>
@@ -98,17 +99,17 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   <h2><span class="num">01</span>团队编制与成本</h2>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>角色</th><th>工具 / 方案</th><th>模型与分层</th><th>计费 / 状态</th><th>月成本</th></tr></thead>
+    <thead><tr><th>角色</th><th>工具 / 方案</th><th>模型与分层</th><th>计费 / 状态</th><th>当前月成本</th><th>当前年化成本</th></tr></thead>
     <tbody>
-      <tr><td><strong>编排层</strong></td><td>Orca（Windows 桌面端）</td><td>—</td><td>开源</td><td>¥0</td></tr>
-      <tr><td><strong>决策大脑</strong></td><td>dsh</td><td>DeepSeek V4.1 Flash 1214</td><td>MiniMax M Plan Explore，当前主池</td><td>¥119</td></tr>
-      <tr><td><strong>后端集群</strong></td><td>ZCode</td><td>主会话 GLM-5.4 + 子智能体 GLM-5.3-Flash</td><td>GLM Coding Plan Pro，连续包季</td><td>¥430.4</td></tr>
-      <tr><td><strong>前端视觉</strong></td><td>Kimi Code</td><td>主会话 K3.1 Pro + 子智能体 K3.2 Flash</td><td>Kimi Pro</td><td>¥199</td></tr>
-      <tr><td><strong>当前方案合计</strong></td><td colspan="3">不含超额后付费和加油包</td><td><strong>¥748.4/月</strong></td></tr>
+      <tr><td><strong>编排层</strong></td><td>Orca（Windows 桌面端）</td><td>—</td><td>开源</td><td>¥0</td><td>¥0</td></tr>
+      <tr><td><strong>决策大脑</strong></td><td>dsh</td><td>DeepSeek V4.1 Flash 1214</td><td>MiniMax M Plan Explore，当前主池</td><td>¥119</td><td>¥1,428</td></tr>
+      <tr><td><strong>后端集群</strong></td><td>ZCode</td><td>主会话 GLM-5.4 + 子智能体 GLM-5.3-Flash</td><td>GLM Coding Plan Pro，连续包季</td><td>约 ¥430.4</td><td>¥5,164.8</td></tr>
+      <tr><td><strong>前端视觉</strong></td><td>Kimi Code</td><td>主会话 K3.1 Pro + 子智能体 K3.2 Flash</td><td>Kimi Pro</td><td>¥199</td><td>¥2,388</td></tr>
+      <tr><td><strong>当前方案合计</strong></td><td colspan="3">不含超额后付费和加油包</td><td><strong>¥748.4/月</strong></td><td><strong>约 ¥8,980.8/年</strong></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">当前合计只含 Orca、MiniMax、ZCode 和 Kimi Code。MiniMax M Plan Explore 按 ¥119/月计入，官方没有公开绝对 token 配额，约 38.1 亿/月采用第三方估算。ZCode 按 ¥1,291.2/季折月。</p>
+  <p class="note">当前合计只含 Orca、MiniMax、ZCode 和 Kimi Code。当前年化按 ¥1,428 + ¥5,164.8 + ¥2,388 = ¥8,980.8 计算，与订阅计划表的“当前实际续费”口径一致。MiniMax M Plan Explore 按 ¥119/月计入，官方没有公开绝对 token 配额，约 38.1 亿/月采用第三方估算。ZCode 按 ¥1,291.2/季折月。</p>
 </section>
 
 <section>
@@ -213,7 +214,23 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
 
   <div class="callout"><b>官方编排能力映射</b>：ZCode 使用 <code>Subagents</code> 完成定向拆分，使用 <code>Dynamic Workflows</code> 完成高并发、分阶段和汇总式协作。Kimi Code 使用 <code>Agent</code> 完成定向子任务，使用 <code>AgentSwarm</code> 或 <code>/swarm</code> 完成并行协作。</div>
 
-  <div class="callout"><b>Kimi Code 对应方案</b>：智谱的职责分工可用于 Kimi Code。默认使用 K3.1 Pro 主会话负责规划、取舍和审查，使用 K3.2 Flash Agent 子任务执行。大型并行任务使用 K3.1 Pro 统筹 AgentSwarm，由 K3.2 Flash 子智能体探索、实现和测试。Kimi 官方还提供 Plan mode 与 <code>/goal</code>，用于先规划再持续执行。</div>
+  <div class="callout"><b>Kimi Code 对应方案</b>：默认使用 K3.1 Pro 主会话负责规划、取舍和审查，使用 K3.2 Flash Agent 子任务执行。大型并行任务使用 K3.1 Pro 统筹 AgentSwarm，由 K3.2 Flash 子智能体探索、实现和测试。Kimi 官方还提供 Plan mode 与 <code>/goal</code>，用于先规划再持续执行。</div>
+
+  <div class="callout">
+    <b>官方推荐与实际可行性核验</b>
+    <div class="table-wrap" style="margin-top:10px">
+    <table>
+      <thead><tr><th>方案</th><th>官方依据</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ZCode · GLM-5.4 + GLM-5.3-Flash</strong></td><td>智谱官方建议 GLM-5.4 负责设计取舍和关键审查，GLM-5.3-Flash 负责日常编码与测试。ZCode 官方提供这两个模型，以及 Subagents 和 Dynamic Workflows。</td><td><strong>官方推荐且可实现</strong></td></tr>
+        <tr><td><strong>Kimi Code · K3.1 Pro + K3.2 Flash</strong></td><td>Kimi 官方将 K3.1 Pro 定位为复杂编码、规划和长周期 Agent 任务，将 K3.2 Flash 定位为高频任务和并行子任务。Kimi Code 官方提供模型选择、AgentSwarm、<code>/swarm</code>、Plan mode 和 <code>/goal</code>。</td><td><strong>官方推荐且可实现</strong></td></tr>
+        <tr><td><strong>Orca · 统一启动层</strong></td><td>Orca 官方支持 Windows、Linux，并将 ZCode 列为深度集成 agent，将 Kimi 列为可自动配置的 agent。Orca 负责启动和 worktree，不提供模型额度。</td><td><strong>官方支持且可实现</strong></td></tr>
+        <tr><td><strong>dsh + MiniMax M Plan</strong></td><td>DSH 官方支持自定义 provider、API 地址、协议和模型 ID，因此可以接入兼容端点。当前没有找到 DeepSeek 官方把 dsh 与 MiniMax M Plan 作为固定推荐组合的文档。</td><td><strong>可实现的自定义方案，不标为官方推荐</strong></td></tr>
+        <tr><td><strong>Windows + WSL 双环境</strong></td><td>Orca、ZCode、Kimi Code 和 DSH 均提供对应平台或 CLI 接入文档。双环境各自安装 CLI、登录态和配置文件，是本手册的部署选择。</td><td><strong>可实现的部署方案，不等同于厂商参考架构</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -316,7 +333,8 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
     <li>Kimi 国内会员套餐与年付价格 — <a href="https://www.kimi.com/help/membership/membership-overview">会员权益介绍</a></li>
     <li>ZCode Subagents、Dynamic Workflows 与模型配置 — <a href="https://zcode.z.ai/en/docs/subagents">Subagents</a> / <a href="https://zcode.z.ai/en/docs/workflow">Dynamic Workflows</a> / <a href="https://zcode.z.ai/en/docs/configuration">模型配置</a></li>
     <li>Kimi Code 模型、Agent、AgentSwarm 与官方教程 — <a href="https://www.kimi.ai/help/kimi-code/models">模型配置</a> / <a href="https://www.kimi.ai/features/agent-swarm">Agent Swarm</a> / <a href="https://www.kimi.ai/capabilities/ai-coding-agent">AI Coding Agent</a> / <a href="https://www.kimi.ai/help/others/model-mode-selection">模型与模式选择</a> / <a href="https://www.kimi.ai/academy/kimi-code-cheat-sheet">CLI Quick Reference</a></li>
-    <li>Orca 编排与 Windows/WSL 支持 — <a href="https://orca.dev/docs/cli/orchestration">Orchestration</a> / <a href="https://orca.dev/docs/agents/supported">Supported agents</a> / <a href="https://orca.dev/docs/settings">Settings</a></li>
+    <li>Orca 编排与支持的 agents — <a href="https://orca.dev/docs/cli/orchestration">Orchestration</a> / <a href="https://orca.dev/docs/agents/supported">Supported agents</a> / <a href="https://orca.dev/docs/settings">Settings</a></li>
+    <li>DeepSeek Harness 自定义模型 provider — <a href="https://deepseek-harness.github.io/deepseek-harness/en/guide/providers">官方模型配置文档</a></li>
     <li>Kimi 199 档月度用量 — 用户提供的 Pro 与 Flash 5 小时、月度实测数据，按 10% + 90% 混合估算。</li>
   </ol>
 </div>
