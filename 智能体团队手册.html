@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>智能体团队手册 · v1.6</title>
+<title>智能体团队手册 · v1.7</title>
 <style>
 :root{
   --bg:#111316;
@@ -84,7 +84,7 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   <h1>智能体团队手册</h1>
   <p class="lead">一个 Orca 编排层，Windows 宿主机与 WSL 各自安装 dsh、ZCode 和 Kimi Code CLI。Windows 承担原生项目开发，WSL 承担 Linux 项目开发，两侧使用同一套 provider 账号与方案。模型分层只采用 ZCode 和 Kimi Code 已支持的主会话、子智能体、工作流或 Agent/AgentSwarm 配置。ZCode 使用 Subagents 与 Dynamic Workflows，Kimi Code 使用 Agent 与 AgentSwarm。</p>
   <div class="meta">
-    <span><b>版本</b> v1.6 现行执行版</span>
+    <span><b>版本</b> v1.7 智谱模型搭配校正版</span>
     <span><b>日期</b> 2026-12-29</span>
     <span><b>当前月成本</b> ¥748.4</span>
     <span><b>环境</b> Windows + WSL（双开发环境）</span>
@@ -128,7 +128,7 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   <div class="role">
     <div class="role-head"><span class="role-name">ZCode · 后端集群</span><span class="tag">GLM-5.4 + GLM-5.3-Flash</span></div>
     <p class="role-block"><b>职责</b>：后端架构、服务开发、集群任务、测试和批量修改。</p>
-    <p class="role-block"><b>配置</b>：主会话固定 GLM-5.4。小型定向任务使用 <code>Subagents</code> 和 GLM-5.3-Flash，高并发或分阶段任务使用 <code>Dynamic Workflows</code> 和 GLM-5.3-Flash。Subagents 配置在 <code>~/.zcode/agents/</code> 或 <code>&lt;项目&gt;/.zcode/agents/</code>，工作流按项目保存。</p>
+    <p class="role-block"><b>配置</b>：主会话固定 GLM-5.4，负责方案取舍、跨模块设计和最终审查。小型定向任务使用 <code>Subagents</code> 和 GLM-5.3-Flash，高并发或分阶段任务使用 <code>Dynamic Workflows</code> 和 GLM-5.3-Flash，负责日常编码、测试和并行调查。Subagents 配置在 <code>~/.zcode/agents/</code> 或 <code>&lt;项目&gt;/.zcode/agents/</code>，工作流按项目保存。</p>
     <p class="role-block"><b>边界</b>：只从 ZCode 的模型选择器、Subagents 和 Dynamic Workflows 中选择模型，不手写未出现在可用列表里的模型名。主会话和子智能体职责固定，避免在同一主会话里来回切换模型。</p>
   </div>
 
@@ -171,8 +171,8 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
       <tr>
         <td><strong>ZCode Pro</strong></td>
         <td>GLM-5.4 10% + GLM-5.3-Flash 90%</td>
-        <td>95% 缓存、非高峰 0.5 倍积分。混合最高约 32.46 亿/周。</td>
-        <td><strong>约 141.1 亿</strong><br><span class="sub">按当前配置和活动口径估算。</span></td>
+        <td>95% 缓存、非高峰 0.5 倍积分。GLM-5.4 负责方案与审查，GLM-5.3-Flash 负责编码、测试和并行调查。</td>
+        <td><strong>约 141.1 亿</strong><br><span class="sub">按当前低价与活动口径估算。</span></td>
       </tr>
       <tr>
         <td><strong>Kimi Pro</strong></td>
@@ -220,6 +220,7 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   <b>当前方案依据</b>
   <ol>
     <li>智谱 GLM Coding Plan 定价与用量 — <a href="https://docs.bigmodel.cn/cn/coding-plan/overview">用量说明</a> / <a href="https://bigmodel.cn/glm-coding">定价页</a></li>
+    <li>智谱模型搭配使用指南 — <a href="https://docs.bigmodel.cn/cn/coding-plan/learning-resources/flash-and-glm-5-4">GLM-5.4 与 GLM-5.3-Flash 分工</a></li>
     <li>MiniMax M Plan 套餐与 DeepSeek Flash 额度估算 — <a href="https://www.minimax.cn/m-plan">官方套餐页</a> / <a href="https://platform.minimax.io/docs/m-plan/faq">官方 FAQ</a> / <a href="https://codingplan.fyi/models/deepseek-v4-1-flash/?from=tencent-cloud">第三方估算表</a></li>
     <li>ZCode Subagents、Dynamic Workflows 与模型配置 — <a href="https://zcode.z.ai/en/docs/subagents">Subagents</a> / <a href="https://zcode.z.ai/en/docs/workflow">Dynamic Workflows</a> / <a href="https://zcode.z.ai/en/docs/configuration">模型配置</a></li>
     <li>Kimi Code 模型、Agent 与 AgentSwarm — <a href="https://www.kimi.ai/help/kimi-code/models">模型配置</a> / <a href="https://www.kimi.ai/features/agent-swarm">Agent Swarm</a> / <a href="https://www.kimi.ai/academy/kimi-code-cheat-sheet">CLI Quick Reference</a></li>
