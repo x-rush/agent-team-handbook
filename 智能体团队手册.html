@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>智能体团队手册 · v1.7</title>
+<title>智能体团队手册 · v1.8</title>
 <style>
 :root{
   --bg:#111316;
@@ -84,7 +84,7 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   <h1>智能体团队手册</h1>
   <p class="lead">一个 Orca 编排层，Windows 宿主机与 WSL 各自安装 dsh、ZCode 和 Kimi Code CLI。Windows 承担原生项目开发，WSL 承担 Linux 项目开发，两侧使用同一套 provider 账号与方案。模型分层只采用 ZCode 和 Kimi Code 已支持的主会话、子智能体、工作流或 Agent/AgentSwarm 配置。ZCode 使用 Subagents 与 Dynamic Workflows，Kimi Code 使用 Agent 与 AgentSwarm。</p>
   <div class="meta">
-    <span><b>版本</b> v1.7 智谱模型搭配校正版</span>
+    <span><b>版本</b> v1.8 模型搭配与 Kimi 映射版</span>
     <span><b>日期</b> 2026-12-29</span>
     <span><b>当前月成本</b> ¥748.4</span>
     <span><b>环境</b> Windows + WSL（双开发环境）</span>
@@ -132,6 +132,20 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
     <p class="role-block"><b>边界</b>：只从 ZCode 的模型选择器、Subagents 和 Dynamic Workflows 中选择模型，不手写未出现在可用列表里的模型名。主会话和子智能体职责固定，避免在同一主会话里来回切换模型。</p>
   </div>
 
+  <div class="callout">
+    <b>ZCode 三种官方搭配</b>
+    <div class="table-wrap" style="margin-top:10px">
+    <table>
+      <thead><tr><th>模式</th><th>模型搭配</th><th>适用场景</th></tr></thead>
+      <tbody>
+        <tr><td><strong>默认方案</strong></td><td>GLM-5.4 主会话 + GLM-5.3-Flash Subagents / Dynamic Workflows</td><td>主会话保留设计上下文，同时把调查、编码、测试和并行任务交给 Flash。</td></tr>
+        <tr><td><strong>方案先行</strong></td><td>GLM-5.4 规划 → GLM-5.3-Flash 执行</td><td>新需求、跨模块改动或存在架构取舍时，先由 GLM-5.4 确定接口、边界和验收条件，再交给 Flash 实现。</td></tr>
+        <tr><td><strong>执行后审查</strong></td><td>GLM-5.3-Flash 实现与测试 → GLM-5.4 独立审查</td><td>实现方向已经明确，希望在提交前检查兼容性、测试遗漏和跨模块影响时使用。审查使用独立会话或独立调用。</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
   <div class="role">
     <div class="role-head"><span class="role-name">Kimi Code · 前端视觉</span><span class="tag">K3.1 Pro + K3.2 Flash</span></div>
     <p class="role-block"><b>职责</b>：前端页面、交互、视觉还原、截图迭代和审美验收。</p>
@@ -140,6 +154,8 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
   </div>
 
   <div class="callout"><b>官方编排能力映射</b>：ZCode 使用 <code>Subagents</code> 完成定向拆分，使用 <code>Dynamic Workflows</code> 完成高并发、分阶段和汇总式协作。Kimi Code 使用 <code>Agent</code> 完成定向子任务，使用 <code>AgentSwarm</code> 或 <code>/swarm</code> 完成并行协作。</div>
+
+  <div class="callout"><b>Kimi Code 对应方案</b>：智谱的职责分工可用于 Kimi Code。默认使用 K3.1 Pro 主会话负责规划、取舍和审查，使用 K3.2 Flash Agent 子任务执行。大型并行任务使用 K3.1 Pro 统筹 AgentSwarm，由 K3.2 Flash 子智能体探索、实现和测试。Kimi 官方还提供 Plan mode 与 <code>/goal</code>，用于先规划再持续执行。</div>
 </section>
 
 <section>
@@ -223,7 +239,7 @@ sup{font-size:10px;color:var(--accent);vertical-align:super;margin-left:2px}
     <li>智谱模型搭配使用指南 — <a href="https://docs.bigmodel.cn/cn/coding-plan/learning-resources/flash-and-glm-5-4">GLM-5.4 与 GLM-5.3-Flash 分工</a></li>
     <li>MiniMax M Plan 套餐与 DeepSeek Flash 额度估算 — <a href="https://www.minimax.cn/m-plan">官方套餐页</a> / <a href="https://platform.minimax.io/docs/m-plan/faq">官方 FAQ</a> / <a href="https://codingplan.fyi/models/deepseek-v4-1-flash/?from=tencent-cloud">第三方估算表</a></li>
     <li>ZCode Subagents、Dynamic Workflows 与模型配置 — <a href="https://zcode.z.ai/en/docs/subagents">Subagents</a> / <a href="https://zcode.z.ai/en/docs/workflow">Dynamic Workflows</a> / <a href="https://zcode.z.ai/en/docs/configuration">模型配置</a></li>
-    <li>Kimi Code 模型、Agent 与 AgentSwarm — <a href="https://www.kimi.ai/help/kimi-code/models">模型配置</a> / <a href="https://www.kimi.ai/features/agent-swarm">Agent Swarm</a> / <a href="https://www.kimi.ai/academy/kimi-code-cheat-sheet">CLI Quick Reference</a></li>
+    <li>Kimi Code 模型、Agent、AgentSwarm 与官方教程 — <a href="https://www.kimi.ai/help/kimi-code/models">模型配置</a> / <a href="https://www.kimi.ai/features/agent-swarm">Agent Swarm</a> / <a href="https://www.kimi.ai/capabilities/ai-coding-agent">AI Coding Agent</a> / <a href="https://www.kimi.ai/help/others/model-mode-selection">模型与模式选择</a> / <a href="https://www.kimi.ai/academy/kimi-code-cheat-sheet">CLI Quick Reference</a></li>
     <li>Orca 编排与 Windows/WSL 支持 — <a href="https://orca.dev/docs/cli/orchestration">Orchestration</a> / <a href="https://orca.dev/docs/agents/supported">Supported agents</a> / <a href="https://orca.dev/docs/settings">Settings</a></li>
     <li>Kimi 199 档月度用量 — 用户提供的 Pro 与 Flash 5 小时、月度实测数据，按 10% + 90% 混合估算。</li>
   </ol>
